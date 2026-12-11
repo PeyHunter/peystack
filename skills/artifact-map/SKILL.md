@@ -25,9 +25,9 @@ One folder, one shared stylesheet, relative links:
 ```
 
 - **5-8 subpages.** More means the topic should be split into two maps. Fewer means use `artifact`.
-- **Index = map.** 2-4 word title, one-sentence answer, one journey diagram (at most 7 stops), one card per subpage, and two short rule panels.
+- **Index = map.** 2-4 word title, one-sentence answer, one journey diagram (at most 7 stops), one stop row per subpage, and two short rule panels.
 - **Subpage = a normal artifact.** 2-4 word title, a one-sentence answer, one main diagram, 3-5 short sections.
-- Number the stops in the map and reuse the number in the file name and the card. `02 / 08` in the eyebrow tells the reader where they are.
+- Number the stops in the map and reuse the number in the file name and the stop row. `02 / 08` in the eyebrow tells the reader where they are.
 
 ## Navigation (required)
 
@@ -54,7 +54,7 @@ Every subpage ends with a visible back button, not only a browser back gesture:
 Copy `assets/map.css` next to the pages. It is the peystack look: paper canvas, soft grey ink, hairline rules, one vermilion accent, light and dark from one set of tokens. No cards, no shadows, no gradients.
 
 - Build every page from the template classes: `.masthead`, `.hero` with `.lead`, `.answer`, `.plate` with `.diagram`, `.block` with `.prose` or `.table`, `.stops`, `.rules`, `.pager`.
-- One inline SVG diagram per page, thin 1px line art. At most 7 boxes, at most 6 words per label.
+- One inline SVG diagram per page. It spans the full column, about 700 to 760px wide, never a small card-sized picture. Draw it at a `viewBox` around 700 wide so its text lands near body size. At most 7 boxes, at most 6 words per label.
 - Stops are greys, not colours. Each stop gets one shade, darker as the map runs (`--tone-1` … `--tone-7`). Reuse that shade on the stop number, the map node, and the page's diagram.
 - One accent only: the current stop's number and links. Everything else is ink on paper.
 - Use the type and space tokens (`--text-*`, `--space-*`). Do not add a second scale or a breakpoint ladder.
@@ -64,9 +64,9 @@ Copy `assets/map.css` next to the pages. It is the peystack look: paper canvas, 
 ## Build steps
 
 1. List 5-8 stops as short verbs: wake, observe, investigate, decide, fix, verify, learn.
-2. Draw the map first: numbered stops, arrows, and one return arrow if the process loops.
-3. Write the index: answer, map, cards, two rules that shape every stop, one worked example table.
-4. Write each subpage from `assets/page-template.html`: answer, diagram, 3-5 sections, back button.
+2. Draw the map first: numbered stops, arrows, and one return arrow if the process loops. Give it the full column.
+3. Write the index: answer, map, stop rows, two rules that shape every stop, one worked example table.
+4. Write each subpage from `assets/page-template.html`: answer, a full-width diagram, 3-5 sections, one small extra visual where a picture beats a paragraph, back button.
 5. Check every `href` resolves, every subpage ends with the pager, and the page reads well in light and dark.
 6. Open `index.html` in a browser.
 
@@ -74,6 +74,7 @@ Copy `assets/map.css` next to the pages. It is the peystack look: paper canvas, 
 
 - Plain words. Define jargon once, in the answer box or the first section.
 - One page = one idea. If a page needs a second diagram, it is two pages.
+- Show more than you tell. Every subpage has its main diagram, and a section that can be a small visual (a flow, a before/after, a three-row table) should be one. Words label the picture; they do not replace it.
 - Do not retell the whole story on every page. The map carries the arc; a subpage carries one stop.
 - Name the real mechanism in the answer box. No metaphor where a fact will do.
 - Use a small table for lists of three or more items.

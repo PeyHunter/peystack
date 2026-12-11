@@ -233,7 +233,7 @@ a:focus-visible {
 
 .plate .diagram {
   inline-size: 100%;
-  max-inline-size: 28rem;
+  max-inline-size: 100%;
   margin-inline: auto;
   overflow: visible;
   color: var(--ink-soft);

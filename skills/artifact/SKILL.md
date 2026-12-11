@@ -17,6 +17,7 @@ Turn a topic into one page a beginner understands in two minutes. Pictures first
    - **3-5 short sections**, each a heading and at most 3 sentences or a small table. Good defaults: what it is, how it works, an everyday example, when to use it, common mistakes.
    - **A comparison table** when the topic is "X vs Y".
 3. Plain words. Follow `/write`. No jargon without a one-line definition.
+4. Show more than you tell. If an idea can be a picture — a flow, a before/after pair, a timeline, a small bar, a three-row table — draw it instead of writing a paragraph. Aim for at least two visuals: the main diagram plus one small one. Words label the picture; they do not replace it.
 
 ## Page
 
@@ -25,6 +26,7 @@ Turn a topic into one page a beginner understands in two minutes. Pictures first
 - Use its classes: `.page` wrapper, `.masthead`, `.hero` with `h1` and `.lead`, `.answer`, `.plate` with `.diagram`, `.block` with `.prose`, `.table`, `.note`, `.flow`.
 - The look: paper canvas, soft grey ink, hairline rules, one vermilion accent. No cards, no shadows, no gradients. Sans text, headings at 600. Never add a second accent.
 - Diagram is thin line art: `.d-node` for a box, `.d-stop` for the box this page is about, `.d-line` and `.d-head` for arrows, `.d-loop` for a return arrow, `.d-label` and `.d-strong` for text. Never hardcode a fill.
+- The diagram fills the column: it spans the full 760px measure, never a small card-sized picture. Draw it at a `viewBox` around 700 wide, so its text lands near body size. A small extra visual can sit inside a `.block` the same way.
 - Readable on a phone: 760px column, 16px gutters, no horizontal scroll. Dark mode comes from the tokens, so never write a raw hex.
 
 ## Publish
