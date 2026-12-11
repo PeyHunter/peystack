@@ -21,9 +21,11 @@ Turn a topic into one page a beginner understands in two minutes. Pictures first
 ## Page
 
 - One self-contained HTML file. Inline CSS and inline SVG. No JavaScript unless something must be interactive.
-- Colors as CSS variables on `:root`, with a `prefers-color-scheme: dark` version. Body gets an explicit background.
-- Readable on a phone: max width about 760px, 16px side padding, no horizontal scroll.
-- SVG text uses `currentColor` or the theme variables so it shows in both themes.
+- Start from `assets/page.css` in this skill. Read it and inline the whole file in a `<style>` block. It carries the peystack look, both themes, and the diagram classes. Do not redesign it per page.
+- Use its classes: `.page` wrapper, `.masthead`, `.hero` with `h1` and `.lead`, `.answer`, `.plate` with `.diagram`, `.block` with `.prose`, `.table`, `.note`, `.flow`.
+- The look: paper canvas, soft grey ink, hairline rules, one vermilion accent. No cards, no shadows, no gradients. Sans text, headings at 600. Never add a second accent.
+- Diagram is thin line art: `.d-node` for a box, `.d-stop` for the box this page is about, `.d-line` and `.d-head` for arrows, `.d-loop` for a return arrow, `.d-label` and `.d-strong` for text. Never hardcode a fill.
+- Readable on a phone: 760px column, 16px gutters, no horizontal scroll. Dark mode comes from the tokens, so never write a raw hex.
 
 ## Publish
 

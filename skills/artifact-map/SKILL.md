@@ -51,10 +51,13 @@ Every subpage ends with a visible back button, not only a browser back gesture:
 
 ## Look
 
-Copy `assets/map.css` next to the pages. It gives the light theme, the 760px column, soft cards, and the pager.
+Copy `assets/map.css` next to the pages. It is the peystack look: paper canvas, soft grey ink, hairline rules, one vermilion accent, light and dark from one set of tokens. No cards, no shadows, no gradients.
 
-- One inline SVG diagram per page. At most 7 boxes, at most 6 words per label.
-- Give each stop one color and reuse it in the card, the map node, and the page's diagram.
+- Build every page from the template classes: `.masthead`, `.hero` with `.lead`, `.answer`, `.plate` with `.diagram`, `.block` with `.prose` or `.table`, `.stops`, `.rules`, `.pager`.
+- One inline SVG diagram per page, thin 1px line art. At most 7 boxes, at most 6 words per label.
+- Stops are greys, not colours. Each stop gets one shade, darker as the map runs (`--tone-1` … `--tone-7`). Reuse that shade on the stop number, the map node, and the page's diagram.
+- One accent only: the current stop's number and links. Everything else is ink on paper.
+- Use the type and space tokens (`--text-*`, `--space-*`). Do not add a second scale or a breakpoint ladder.
 - No JavaScript, no external fonts, no remote images.
 - The map diagram should show the loop or sequence. A snake with a return arrow reads better than a perfect circle when there are 7 stops.
 
@@ -64,7 +67,7 @@ Copy `assets/map.css` next to the pages. It gives the light theme, the 760px col
 2. Draw the map first: numbered stops, arrows, and one return arrow if the process loops.
 3. Write the index: answer, map, cards, two rules that shape every stop, one worked example table.
 4. Write each subpage from `assets/page-template.html`: answer, diagram, 3-5 sections, back button.
-5. Check every `href` resolves and every subpage has `class="backbtn"`.
+5. Check every `href` resolves, every subpage ends with the pager, and the page reads well in light and dark.
 6. Open `index.html` in a browser.
 
 ## Content rules

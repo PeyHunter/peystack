@@ -1,0 +1,369 @@
+/* Quiet — the peystack look for a single-page artifact.
+   Read this file, then inline all of it in the page's <style> block.
+   Greyscale paper, soft grey ink, hairline rules, one vermilion accent. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+  scrollbar-gutter: stable;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --canvas: light-dark(oklch(0.987 0.003 85), oklch(0.205 0.007 78));
+  --ink: light-dark(oklch(0.29 0.006 80), oklch(0.9 0.004 85));
+  --ink-soft: light-dark(oklch(0.44 0.005 80), oklch(0.76 0.004 85));
+  --ink-mute: light-dark(oklch(0.48 0.004 80), oklch(0.7 0.004 85));
+  --accent: light-dark(oklch(0.53 0.17 33), oklch(0.71 0.14 36));
+  --accent-press: light-dark(oklch(0.45 0.16 33), oklch(0.8 0.12 36));
+  --rule: color-mix(in oklch, var(--ink) 14%, transparent);
+  --rule-soft: color-mix(in oklch, var(--ink) 8%, transparent);
+  --wash: color-mix(in oklch, var(--ink) 4%, transparent);
+  --accent-wash: color-mix(in oklch, var(--accent) 7%, transparent);
+  --tone-1: light-dark(oklch(0.34 0.004 80), oklch(0.88 0.004 85));
+  --tone-2: light-dark(oklch(0.38 0.004 80), oklch(0.83 0.004 85));
+  --tone-3: light-dark(oklch(0.42 0.004 80), oklch(0.78 0.004 85));
+  --tone-4: light-dark(oklch(0.46 0.004 80), oklch(0.73 0.004 85));
+  --tone-5: light-dark(oklch(0.5 0.004 80), oklch(0.68 0.004 85));
+
+  --gutter: 1rem;
+  --measure: 760px;
+  --text-s: 0.8125rem;
+  --text-body: clamp(1rem, 0.94rem + 0.25vw, 1.0625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+  --text-h1: clamp(1.65rem, 1.4rem + 1.1vw, 2.15rem);
+  --text-h2: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-h3: clamp(1rem, 0.97rem + 0.2vw, 1.0625rem);
+  --space-2xs: 0.5rem;
+  --space-s: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  --space-m: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --space-l: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
+  --space-xl: clamp(3.5rem, 1.8rem + 6vw, 7rem);
+}
+
+html {
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+  background: var(--wash);
+}
+
+:focus-visible {
+  outline: max(2px, 0.08em) solid var(--ink);
+  outline-offset: 0.25em;
+}
+
+a:focus-visible {
+  outline-color: var(--accent);
+}
+
+::selection {
+  background: color-mix(in oklch, var(--ink) 14%, transparent);
+}
+
+/* One column: 760px at most, 16px gutters, centered. */
+
+.page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [content-start] min(calc(100% - var(--gutter) * 2), var(--measure)) [content-end]
+    minmax(var(--gutter), 1fr) [full-end];
+  container-type: inline-size;
+}
+
+.page > * {
+  grid-column: content;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-s);
+  padding-block: var(--space-m) var(--space-s);
+  border-block-end: 1px solid var(--rule);
+  font-size: var(--text-s);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.hero {
+  padding-block-start: var(--space-xl);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: var(--text-h1);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+}
+
+.lead {
+  margin: var(--space-s) 0 0;
+  max-inline-size: 42ch;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.answer {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-block: var(--space-l) 0;
+  padding-block: var(--space-m);
+  border-block: 1px solid var(--rule);
+}
+
+.answer .label {
+  font-size: var(--text-s);
+  letter-spacing: 0.07em;
+  color: var(--ink-mute);
+}
+
+.answer p {
+  margin: 0;
+  max-inline-size: 58ch;
+  font-size: var(--text-lead);
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+/* Diagram plate: space, thin line art, small caption. */
+
+.plate {
+  margin: 0;
+  padding-block: var(--space-l);
+}
+
+.plate .diagram {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  overflow: visible;
+  color: var(--ink-soft);
+}
+
+.plate figcaption {
+  margin-block-start: var(--space-s);
+  font-size: var(--text-s);
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--ink-mute);
+}
+
+/* Thin line art. One class per role, so it follows both themes. */
+
+.diagram text {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.diagram .d-line {
+  fill: none;
+  stroke: var(--ink-mute);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagram .d-node {
+  fill: var(--canvas);
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagram .d-stop {
+  fill: var(--accent-wash);
+  stroke: var(--accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagram .d-tone-1 { stroke: var(--tone-1); }
+.diagram .d-tone-2 { stroke: var(--tone-2); }
+.diagram .d-tone-3 { stroke: var(--tone-3); }
+.diagram .d-tone-4 { stroke: var(--tone-4); }
+.diagram .d-tone-5 { stroke: var(--tone-5); }
+
+.diagram .d-head {
+  fill: var(--ink-mute);
+}
+
+.diagram .d-loop {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagram .d-loop-head {
+  fill: var(--accent);
+}
+
+.diagram .d-label {
+  fill: var(--ink-soft);
+}
+
+.diagram .d-strong {
+  fill: var(--ink);
+}
+
+.diagram .d-num {
+  fill: var(--ink-soft);
+  font-size: 11px;
+}
+
+/* Sections, separated by a rule and a lot of air. */
+
+.block {
+  margin-block-start: var(--space-l);
+  padding-block-start: var(--space-m);
+  border-block-start: 1px solid var(--rule);
+}
+
+.block h2 {
+  margin: 0 0 var(--space-s);
+  font-size: var(--text-h2);
+  line-height: 1.4;
+}
+
+.prose {
+  max-inline-size: 58ch;
+}
+
+.prose p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.prose p + p {
+  margin-block-start: var(--space-s);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.prose li + li {
+  margin-block-start: 0.35rem;
+}
+
+/* A table with hairlines, nothing else. */
+
+.table {
+  inline-size: 100%;
+  margin-block-start: var(--space-s);
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.table th {
+  padding-block: 0 var(--space-2xs);
+  border-block-end: 1px solid var(--rule);
+  font-size: var(--text-s);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-align: start;
+  color: var(--ink-mute);
+}
+
+.table td {
+  padding-block: var(--space-2xs);
+  border-block-end: 1px solid var(--rule-soft);
+  vertical-align: baseline;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.table td:first-child {
+  padding-inline-end: var(--space-m);
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.note {
+  margin-block-start: var(--space-m);
+  padding-inline-start: var(--space-s);
+  border-inline-start: 1px solid var(--rule);
+  font-size: var(--text-s);
+  line-height: 1.65;
+  color: var(--ink-mute);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-block-start: var(--space-s);
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+}
+
+.flow .ar {
+  color: var(--ink-mute);
+}

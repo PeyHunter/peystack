@@ -1,65 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STOP TITLE</title>
-<link rel="stylesheet" href="map.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>STOP TITLE</title>
+  <link rel="stylesheet" href="map.css">
 </head>
 <body>
-<div class="wrap">
+  <div class="page">
+    <header class="masthead">
+      <span>SECTION · STOP</span>
+      <span class="where">NN / TT · <a href="index.html">map</a></span>
+    </header>
 
-  <div class="eyebrow"><span>SECTION · STOP</span><span class="count">NN / TT · <a href="index.html">map</a></span></div>
-  <h1>STOP TITLE</h1>
-  <p class="lead">ONE SENTENCE THAT SETS UP THIS STOP.</p>
+    <main>
+      <section class="hero">
+        <div class="title-row">
+          <span class="num">NN</span>
+          <h1>STOP TITLE</h1>
+        </div>
+        <p class="lead">ONE SENTENCE THAT SETS UP THIS STOP.</p>
+      </section>
 
-  <div class="answer">
-    <b>What happens here</b>
-    <p>ONE SENTENCE THAT ANSWERS THE STOP.</p>
+      <div class="answer">
+        <p>ONE SENTENCE THAT ANSWERS THE STOP.</p>
+      </div>
+
+      <figure class="plate">
+        <svg class="diagram" viewBox="0 0 360 122" role="img" aria-labelledby="d-title">
+          <title id="d-title">WHAT THE DIAGRAM SHOWS, IN ONE SENTENCE.</title>
+          <rect class="d-node" x="0" y="48" width="104" height="26" rx="2"/>
+          <text class="d-label" x="52" y="61" text-anchor="middle" dominant-baseline="middle">BOX ONE</text>
+          <path class="d-line" d="M104 61 H140"/>
+          <polygon class="d-head" points="140,58 146,61 140,64"/>
+          <rect class="d-stop" x="146" y="44" width="94" height="34" rx="2"/>
+          <text class="d-label d-strong" x="193" y="61" text-anchor="middle" dominant-baseline="middle">THIS STOP</text>
+          <path class="d-line" d="M240 61 H276"/>
+          <polygon class="d-head" points="276,58 282,61 276,64"/>
+          <rect class="d-node" x="282" y="48" width="78" height="26" rx="2"/>
+          <text class="d-label" x="321" y="61" text-anchor="middle" dominant-baseline="middle">NEXT</text>
+        </svg>
+        <figcaption>ONE LINE THAT READS THE DIAGRAM.</figcaption>
+      </figure>
+
+      <section class="block">
+        <h2>FIRST HEADING</h2>
+        <div class="prose">
+          <p>AT MOST THREE SENTENCES.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>SECOND HEADING</h2>
+        <div class="prose">
+          <p>AT MOST THREE SENTENCES, OR A SMALL TABLE.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>THIRD HEADING</h2>
+        <div class="prose">
+          <p>AT MOST THREE SENTENCES.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pager">
+      <a class="backbtn" href="index.html">← Back to the map</a>
+      <div class="pn">
+        <a href="PREV.html">← PREV</a>
+        <a href="NEXT.html">NEXT →</a>
+      </div>
+    </footer>
   </div>
-
-  <div class="card diagram">
-    <!-- One inline SVG. At most 7 boxes, at most 6 words per label. -->
-    <svg viewBox="0 0 700 280" role="img" aria-label="WHAT THE DIAGRAM SHOWS" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
-      <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
-        </marker>
-      </defs>
-      <rect x="16" y="100" width="180" height="72" rx="14" fill="#e9effc" stroke="#9cb8ef" stroke-width="1.4"/>
-      <text x="106" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1d3f7a">BOX ONE</text>
-      <text x="106" y="153" text-anchor="middle" font-size="10.5" fill="#3f5f96">three words</text>
-
-      <rect x="260" y="100" width="180" height="72" rx="14" fill="#e4f5ec" stroke="#8fd0b3" stroke-width="1.4"/>
-      <text x="350" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#12513a">BOX TWO</text>
-      <text x="350" y="153" text-anchor="middle" font-size="10.5" fill="#2c6b52">three words</text>
-
-      <rect x="504" y="100" width="180" height="72" rx="14" fill="#fdf1dc" stroke="#ecc27f" stroke-width="1.4"/>
-      <text x="594" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#6b4308">BOX THREE</text>
-      <text x="594" y="153" text-anchor="middle" font-size="10.5" fill="#7a5717">three words</text>
-
-      <path d="M196,136 L260,136" fill="none" stroke="#8a97a8" stroke-width="1.6" marker-end="url(#arrow)"/>
-      <path d="M440,136 L504,136" fill="none" stroke="#8a97a8" stroke-width="1.6" marker-end="url(#arrow)"/>
-    </svg>
-    <p class="caption">ONE LINE THAT READS THE DIAGRAM.</p>
-  </div>
-
-  <h2><span class="n">1</span>FIRST HEADING</h2>
-  <p>AT MOST THREE SENTENCES.</p>
-
-  <h2><span class="n">2</span>SECOND HEADING</h2>
-  <p>AT MOST THREE SENTENCES, OR A SMALL TABLE.</p>
-
-  <h2><span class="n">3</span>THIRD HEADING</h2>
-  <p>AT MOST THREE SENTENCES.</p>
-
-  <div class="pager">
-    <a class="backbtn" href="index.html">← Back to the map</a>
-    <div class="pn">
-      <a href="PREV.html">← PREV</a>
-      <a href="NEXT.html">NEXT →</a>
-    </div>
-  </div>
-</div>
 </body>
 </html>
