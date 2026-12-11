@@ -36,7 +36,8 @@ Every visual, and every section where the reader is likely to stall, ends with a
 
 - Markup: `assets/ask-template.html`. Put one under each visual and one after the hardest section. Two to four a page.
 - `data-context` is what Claude reads first: one or two sentences naming this part of the page.
-- No key, no API call, no storage. The box opens `https://claude.ai/new?q=…` in a new tab.
+- Uses the reader's own Claude subscription: no API key, no API call, no storage. The box opens `https://claude.ai/new?q=…` in a new tab.
+- The button must be a real `<a href target="_blank">` link, never `window.open`: claude.ai blocks pop-ups opened by script.
 - Inline `assets/ask.js` in one `<script>` block at the end of `<body>`, so the page stays a single file.
 - Without JavaScript the note still carries a plain link to Claude.
 

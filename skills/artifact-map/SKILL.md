@@ -90,7 +90,7 @@ Every page lets the reader ask about what they are looking at. The box sits unde
 
 - Copy `assets/ask.js` next to `map.css` and load it in every page: `<script src="ask.js" defer></script>` just before `</body>`.
 - Markup: `assets/ask-template.html`. Keep the `class="ask"` and give it a `data-context` of one or two sentences about that part of the page.
-- The box opens `https://claude.ai/new?q=…` with the question written, in the reader's own signed-in Claude account. No key is ever stored or asked for.
+- The box opens `https://claude.ai/new?q=…` with the question written, in the reader's own signed-in Claude account. Uses their subscription; no API key is ever stored or asked for. The button is a real link, never `window.open` (claude.ai blocks script pop-ups).
 - On the index, one box under the map is enough.
 - Without JavaScript the note still carries a plain link to Claude.
 

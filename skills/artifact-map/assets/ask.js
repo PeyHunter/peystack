@@ -1,6 +1,8 @@
 /* Ask — a question box under a visual.
    It opens claude.ai with the question already written, in the reader's own
-   signed-in Claude account. No API key, no storage, no network call from the page. */
+   signed-in Claude account (your subscription). No API key, no storage,
+   no network call from the page. The button is a real link, not window.open,
+   because claude.ai's page frame blocks pop-ups opened by script. */
 
 (() => {
   const BASE = "https://claude.ai/new";
@@ -44,8 +46,10 @@
     input.placeholder = "Ask a question about this…";
     input.setAttribute("aria-label", "Your question");
     input.autocomplete = "off";
-    const send = make("button", "ask-send", "Ask Opus");
-    send.type = "submit";
+    const send = make("a", "ask-send", "Ask Opus");
+    send.target = "_blank";
+    send.rel = "noopener";
+    send.href = urlFor(root, "");
     form.append(input, send);
 
     const note = make("p", "ask-note");
@@ -53,17 +57,20 @@
     link.href = urlFor(root, "");
     link.target = "_blank";
     link.rel = "noopener";
-    note.append(document.createTextNode("Opens Claude with the question. No key. "), link);
+    note.append(document.createTextNode("Opens Claude in your own account. No API key. "), link);
 
     root.append(form, note);
 
+    const sync = () => {
+      const url = urlFor(root, input.value.trim());
+      send.href = url;
+      link.href = url;
+    };
+    input.addEventListener("input", sync);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const question = input.value.trim();
-      const url = urlFor(root, question);
-      link.href = url;
-      window.open(url, "_blank", "noopener");
-      input.value = "";
+      sync();
+      send.click();
     });
   }
 

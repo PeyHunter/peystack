@@ -694,6 +694,9 @@ a:focus-visible {
 }
 
 .ask-send {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   padding-block: 0.45rem;
   padding-inline: 0.9rem;
   border: 1px solid var(--ink);
