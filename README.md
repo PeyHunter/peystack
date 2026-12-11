@@ -111,6 +111,7 @@ Type each as `/peystack:<name>`.
 | `log` | Decision trail TSV |
 | `marathon` | Always on. Use all available time, resume after limits |
 | `artifact` | One-page visual explanation of a topic |
+| `artifact-map` | A map page plus 5-8 linked visual subpages, each with a back button |
 | `ketchup`, `recall`, `plain`, `sharpen` | Catch up, rebuild context, plain restate, deepen a prompt |
 | `reflect`, `correct`, `automate-me` | Learn from sessions, make mistakes impossible, capture your style |
 | `verify-kit` | Create or maintain verification and formal-verification skills |

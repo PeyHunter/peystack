@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAP TITLE</title>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow"><span>SECTION · MAP</span><span class="count">Map · N stops</span></div>
+  <h1>MAP TITLE</h1>
+  <p class="lead">ONE SENTENCE THAT NAMES THE ARC: START, MIDDLE, END.</p>
+
+  <div class="answer">
+    <b>What is it?</b>
+    <p>ONE SENTENCE THAT ANSWERS THE WHOLE MAP. NAME THE MECHANISM, NOT A METAPHOR.</p>
+  </div>
+
+  <div class="card diagram">
+    <!-- Replace with a numbered snake or loop. At most 7 stops. -->
+    <svg viewBox="0 0 700 220" role="img" aria-label="WHAT THE MAP SHOWS" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
+        </marker>
+      </defs>
+      <circle cx="90" cy="38" r="12" fill="#e9effc" stroke="#9cb8ef"/>
+      <text x="90" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d3f7a">1</text>
+      <rect x="20" y="54" width="140" height="74" rx="13" fill="#e9effc" stroke="#9cb8ef"/>
+      <text x="90" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d3f7a">STOP ONE</text>
+      <text x="90" y="104" text-anchor="middle" font-size="10.5" fill="#3f5f96">three words</text>
+
+      <circle cx="260" cy="38" r="12" fill="#e2f4f4" stroke="#8bcfd1"/>
+      <text x="260" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f4f52">2</text>
+      <rect x="190" y="54" width="140" height="74" rx="13" fill="#e2f4f4" stroke="#8bcfd1"/>
+      <text x="260" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f4f52">STOP TWO</text>
+      <text x="260" y="104" text-anchor="middle" font-size="10.5" fill="#3f6f71">three words</text>
+
+      <circle cx="430" cy="38" r="12" fill="#efeafd" stroke="#b7a8ea"/>
+      <text x="430" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#46318c">3</text>
+      <rect x="360" y="54" width="140" height="74" rx="13" fill="#efeafd" stroke="#b7a8ea"/>
+      <text x="430" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#46318c">STOP THREE</text>
+      <text x="430" y="104" text-anchor="middle" font-size="10.5" fill="#5b4a91">three words</text>
+
+      <circle cx="600" cy="38" r="12" fill="#fdf1dc" stroke="#ecc27f"/>
+      <text x="600" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b4308">4</text>
+      <rect x="530" y="54" width="140" height="74" rx="13" fill="#fdf1dc" stroke="#ecc27f"/>
+      <text x="600" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6b4308">STOP FOUR</text>
+      <text x="600" y="104" text-anchor="middle" font-size="10.5" fill="#7a5717">three words</text>
+
+      <path d="M160,91 L190,91" fill="none" stroke="#8a97a8" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <path d="M330,91 L360,91" fill="none" stroke="#8a97a8" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <path d="M500,91 L530,91" fill="none" stroke="#8a97a8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    </svg>
+    <p class="caption">ONE LINE THAT READS THE MAP.</p>
+  </div>
+
+  <h2><span class="n">1</span>Follow the stops</h2>
+  <div class="cards">
+    <a class="cardlink" href="02-stop.html">
+      <span class="stop">02</span>
+      <h3>STOP TITLE</h3>
+      <p>ONE LINE ON WHAT THIS STOP ANSWERS.</p>
+    </a>
+    <a class="cardlink" href="03-stop.html">
+      <span class="stop">03</span>
+      <h3>STOP TITLE</h3>
+      <p>ONE LINE ON WHAT THIS STOP ANSWERS.</p>
+    </a>
+  </div>
+
+  <h2><span class="n">2</span>Two rules shape every stop</h2>
+  <div class="cols">
+    <div class="panel good">
+      <h3>RULE ONE</h3>
+      <p>ONE SENTENCE.</p>
+    </div>
+    <div class="panel warn">
+      <h3>RULE TWO</h3>
+      <p>ONE SENTENCE.</p>
+    </div>
+  </div>
+
+  <h2><span class="n">3</span>One worked example</h2>
+  <table>
+    <tr><th>Stop</th><th>What happens</th></tr>
+    <tr><td>STOP</td><td>ONE CONCRETE LINE.</td></tr>
+    <tr><td>STOP</td><td>ONE CONCRETE LINE.</td></tr>
+  </table>
+
+  <div class="pager">
+    <a class="backbtn" href="../PARENT/index.html">← Back to PARENT</a>
+    <div class="pn">
+      <span></span>
+      <a href="02-stop.html">Start here →</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
