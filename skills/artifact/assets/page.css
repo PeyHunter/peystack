@@ -367,3 +367,93 @@ a:focus-visible {
 .flow .ar {
   color: var(--ink-mute);
 }
+
+/* Ask — a question box under a visual. Opens Claude with the question. */
+.ask {
+  margin-block-start: var(--space-m);
+  padding-block-start: var(--space-s);
+  border-block-start: 1px solid var(--rule-soft);
+}
+
+.ask-title {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-s);
+  letter-spacing: 0.07em;
+  color: var(--ink-mute);
+}
+
+.ask-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ask-input {
+  flex: 1 1 16rem;
+  padding-block: 0.45rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-s);
+}
+
+.ask-input::placeholder {
+  color: var(--ink-mute);
+}
+
+.ask-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ask-send {
+  padding-block: 0.45rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--canvas);
+  font: inherit;
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.ask-send:active {
+  transform: scale(0.98);
+}
+
+.ask-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+}
+
+.ask-open {
+  color: var(--accent);
+  text-decoration: none;
+  border-block-end: 1px solid color-mix(in oklch, var(--accent) 38%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ask-send:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .ask-open:hover {
+    color: var(--accent-press);
+    border-block-end-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ask-send {
+    transition:
+      transform 140ms ease-out,
+      background-color 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+}

@@ -44,6 +44,15 @@
         <figcaption>ONE LINE THAT READS THE DIAGRAM.</figcaption>
       </figure>
 
+      <div class="ask" data-context="ONE OR TWO SENTENCES ABOUT WHAT THIS DIAGRAM SHOWS.">
+        <p class="ask-title">Ask Opus about this</p>
+        <form class="ask-form">
+          <input class="ask-input" type="text" placeholder="Ask a question about this…" aria-label="Your question" autocomplete="off">
+          <button class="ask-send" type="submit">Ask Opus</button>
+        </form>
+        <p class="ask-note">Opens Claude with the question. No key. <a class="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude →</a></p>
+      </div>
+
       <section class="block">
         <h2>FIRST HEADING</h2>
         <div class="prose">
@@ -64,6 +73,15 @@
           <p>AT MOST THREE SENTENCES.</p>
         </div>
       </section>
+
+      <div class="ask" data-context="ONE OR TWO SENTENCES ABOUT THE HARDEST IDEA ON THIS PAGE.">
+        <p class="ask-title">Ask Opus about this</p>
+        <form class="ask-form">
+          <input class="ask-input" type="text" placeholder="Ask a question about this…" aria-label="Your question" autocomplete="off">
+          <button class="ask-send" type="submit">Ask Opus</button>
+        </form>
+        <p class="ask-note">Opens Claude with the question. No key. <a class="ask-open" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude →</a></p>
+      </div>
     </main>
 
     <footer class="pager">
@@ -74,5 +92,6 @@
       </div>
     </footer>
   </div>
+  <script src="ask.js" defer></script>
 </body>
 </html>
